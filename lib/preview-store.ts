@@ -71,8 +71,15 @@ function loadDB(): PreviewDB {
     const parsed = JSON.parse(raw) as Partial<PreviewDB>;
     const initial = cloneInitialDB();
     return {
-      ...initial,
-      ...parsed,
+      users: parsed.users || initial.users,
+      tahunAjaran: parsed.tahunAjaran || initial.tahunAjaran,
+      ekskul: parsed.ekskul || initial.ekskul,
+      siswa: parsed.siswa || initial.siswa,
+      anggota: parsed.anggota || initial.anggota,
+      jurnal: parsed.jurnal || initial.jurnal,
+      absensi: parsed.absensi || initial.absensi,
+      nilai: parsed.nilai || initial.nilai,
+      pengumuman: parsed.pengumuman || initial.pengumuman,
       pengaturan: parsed.pengaturan || initial.pengaturan,
     };
   } catch {
