@@ -22,6 +22,7 @@ import {
   LaporanResult,
   NilaiEkskulItem,
   Pengumuman,
+  PredikatNilai,
   SchoolSettings,
   SessionUser,
   Siswa,
@@ -884,7 +885,7 @@ export async function handlePreviewAction<T = unknown>(
             hadir_count: hadirCount,
             total_pertemuan: totalPertemuan,
             persentase_hadir: persentase,
-            predikat: existing?.predikat || "",
+            predikat: (existing?.predikat || "") as PredikatNilai | "",
             deskripsi_rapor: existing?.deskripsi_rapor || "",
             updated_at: existing?.updated_at,
           };
